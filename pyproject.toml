@@ -1,0 +1,65 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "goodstudy"
+version = "0.1.0"
+description = "Seeded NumPy particle swarm and genetic optimization examples"
+readme = "README.md"
+authors = [{name = "JingWen Fan"}]
+requires-python = ">=3.11"
+classifiers = [
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+]
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = ["numpy>=1.26,<3"]
+
+[project.scripts]
+goodstudy = "goodstudy.cli:main"
+
+[project.optional-dependencies]
+dev = [
+    "build>=1.2,<2",
+    "mypy>=1.15,<3",
+    "pytest>=8,<10",
+    "pytest-cov>=6,<8",
+    "ruff>=0.11,<1",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/goodstudy"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/tests", "/Genetic Algorithm/genetic.py", "/粒子群.py", "/SECURITY.md"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "C4", "N", "S", "RUF", "NPY", "PT", "PIE", "RET", "ARG", "PTH", "PERF", "PLE", "PLW"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S603"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_unreachable = true
+enable_error_code = ["ignore-without-code", "redundant-expr"]
+files = ["src", "tests", "Genetic Algorithm/genetic.py", "粒子群.py"]
+mypy_path = "src"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["error"]
+
+[tool.coverage.report]
+precision = 2
+show_missing = true
